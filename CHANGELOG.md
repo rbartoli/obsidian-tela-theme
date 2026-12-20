@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 20/12/2026: the line above the tabs runs the width of the strip, as in Tela
+
+- Tela draws one line along the top of each tile's header: 2px in the accent on the focused tile, 1px in the border colour on every other. The theme drew a 2px accent line over the active tab only, and nothing on an unfocused pane or beside the tab. The strip's top edge now carries the same line across its width, and the active tab takes the matching 1px or 2px one.
+- Checked against the app's source (`ACCENT_LINE` and the strip's top line in `app/src/layout_view.rs`) and Obsidian 1.14.4's `app.css` (the strip has no top border of its own). Not rendered: no Obsidian binary on the machine that made the change, so `npm run qa` has not run on it. `npm run lint` is clean on `src/` and `theme.css`, and `npm run check` passes.
+
 ### 19/11/2026: the README speaks to the agent installing the theme
 
 - A section addressed to the coding agent a user asks to install, set up or adjust Tela: what the theme is, how to install it by hand (folder name, `cssTheme`), where Style Settings keeps its three toggles and the accent, how to change the look with a snippet that wins, and why not to edit the installed `theme.css`.
