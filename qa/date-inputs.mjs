@@ -1,6 +1,24 @@
-// Inspect Chromium's native date controls through CDP: their icon and text live
-// in a user-agent shadow root, which document.querySelector cannot reach.
+// Obsidian 1.16 draws date properties itself: typed segments on desktop, and on
+// mobile a label over an invisible native input. Neither has an icon in the
+// field, so check that all four are there and their text fits inside.
+const ownFields = `[...document.querySelectorAll('.metadata-property .date-input')].map((field) => {
+	const text = field.querySelector('.date-input-segments, .date-input-display')
+	const f = field.getBoundingClientRect()
+	const t = text?.getBoundingClientRect()
+	return { name: field.closest('.metadata-property').dataset.propertyKey, fits: !!t && t.width > 0 && t.left >= f.left - 1 && t.right <= f.right + 1 && t.top >= f.top - 1 && t.bottom <= f.bottom + 1 }
+})`
+
+// Before 1.16 they are Chromium's native controls, inspected through CDP: their
+// icon and text live in a user-agent shadow root, which document.querySelector
+// cannot reach.
 export async function assertDateInputSeparation(page) {
+	const own = await page.evaluate(ownFields)
+	if (own.length) {
+		if (own.length !== 4) throw new Error(`expected four date fields, found ${own.length}`)
+		const bad = own.filter((f) => !f.fits).map((f) => f.name)
+		if (bad.length) throw new Error(`date text missing or outside its field: ${bad.join(', ')}`)
+		return
+	}
 	const { root } = await page.send('DOM.getDocument', { depth: -1, pierce: true })
 	const attrs = (node) => Object.fromEntries(Array.from({ length: (node.attributes?.length ?? 0) / 2 }, (_, i) => node.attributes.slice(i * 2, i * 2 + 2)))
 	function* descendants(node) {

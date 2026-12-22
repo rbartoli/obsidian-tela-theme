@@ -473,8 +473,8 @@ async function main() {
 				await page.evaluate(`app.changeTheme(${JSON.stringify(modes[mode])})`)
 				await sleep(600)
 				for (const scene of scenes) {
-					if (!wanted.scenes.includes(scene.name) || (scene.only && !scene.only.includes(device)) || (scene.modes && !scene.modes.includes(mode)) || (scene.own && !theme.own) || (scene.plugin && !page.plugins.includes(scene.plugin))) continue
-					for (let i = 0; i < 4 && (await page.evaluate('document.querySelectorAll(".modal-container, .menu, .hover-popover").length')); i++) await press(page, 'Escape', 'Escape', 27)
+					if (!wanted.scenes.includes(scene.name) || (scene.only && !scene.only.includes(device)) || (scene.modes && !scene.modes.includes(mode)) || (scene.since && version.localeCompare(scene.since, 'en', { numeric: true }) < 0) || (scene.own && !theme.own) || (scene.plugin && !page.plugins.includes(scene.plugin))) continue
+					for (let i = 0; i < 4 && (await page.evaluate('document.querySelectorAll(".modal-container, .menu, .hover-popover, .date-input-popup").length')); i++) await press(page, 'Escape', 'Escape', 27)
 					const started = Date.now()
 					const label = `${device.padEnd(7)} ${mode.padEnd(5)} ${scene.name.padEnd(18)}`
 					// A scene that breaks is reported and fails the run, but the rest still run.

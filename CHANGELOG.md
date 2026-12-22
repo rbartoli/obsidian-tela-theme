@@ -5,7 +5,13 @@
 ## 1.2.3 (22/12/2026)
 
 - Checked: `npm run qa` on the release, Obsidian 1.15.1: 488 screens, 1 violation, which the theme doesn't cause. Excalidraw writes `var(--color-accent)` inline on the tab title while a drawing is unsaved, 4.31:1 in light mode, and whether a run catches it depends on timing.
-- Obsidian 1.16.2 isn't certified yet. In 479 screens the audit found only that same violation, but the desktop `date-inputs` scene can't run: it looks for Chromium's native date fields and finds none there. 1.2.2 fails that scene the same way.
+- Obsidian 1.16.2: 487 screens, the same single violation. It isn't the certified baseline yet: the drift report's other changes still need a look.
+
+### 22/12/2026: QA covers Obsidian 1.16's date fields and pickers
+
+- Obsidian 1.16 draws date properties itself instead of using Chromium's native fields, so the desktop `date-inputs` scene found none and failed. It now checks that the four dates are there and fit their fields. Earlier versions keep the native check.
+- Three new scenes, `date-picker`, `date-picker-today` and `time-picker`, open the new calendar and time picker on desktop, in dark and light. They pass with no change to the theme.
+- Checked: the date scenes pass on 1.15.1 and 1.16.2, on desktop, phone and tablet.
 
 ### 22/12/2026: a line runs along the top of the tab strip, as in Tela
 
