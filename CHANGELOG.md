@@ -2,13 +2,24 @@
 
 ## Unreleased
 
+## 1.2.3 (22/12/2026)
+
+- Checked: `npm run qa` on the release, Obsidian 1.15.1: 488 screens, 1 violation, which the theme doesn't cause. Excalidraw writes `var(--color-accent)` inline on the tab title while a drawing is unsaved, 4.31:1 in light mode, and whether a run catches it depends on timing.
+- Obsidian 1.16.2: 487 screens, the same single violation. It isn't the certified baseline yet: the drift report's other changes still need a look.
+
+### 22/12/2026: QA covers Obsidian 1.16's date fields and pickers
+
+- Obsidian 1.16 draws date properties itself instead of using Chromium's native fields, so the desktop `date-inputs` scene found none and failed. It now checks that the four dates are there and fit their fields. Earlier versions keep the native check.
+- Three new scenes, `date-picker`, `date-picker-today` and `time-picker`, open the new calendar and time picker on desktop, in dark and light. They pass with no change to the theme.
+- Checked: the date scenes pass on 1.15.1 and 1.16.2, on desktop, phone and tablet.
+
 ### 22/12/2026: a line runs along the top of the tab strip, as in Tela
 
 - Tela draws a line along the top of every tile's header: 1px in the border colour, 2px in the accent on the focused tile. The theme had only the accent line over the focused pane's active tab. The strip now has the 1px line across its width, on every pane, and the accent stays on the focused pane's active tab.
 - The accent line stays when Obsidian's window loses the focus. It used to vanish, so beside Tela, whose line stays, the selected tab looked unmarked.
 - On Windows, both lines are drawn 1px taller at the top of a window that isn't maximised. Windows paints its own 1px border over that row, so the accent showed as 1px beside Tela's 2px, and the 1px line didn't show at all.
 - #40 first ran the accent across the whole focused strip. A Tela tile holds one tab but a strip holds several, so the line no longer showed which tab was selected.
-- Checked: a screenshot of Tela beside Obsidian on Windows showed the covered row, and Obsidian now draws 3px of accent there, with and without window focus. `npm run check` passes and stylelint is clean on `src/` and `theme.css`. `npm run qa` has not run: no Linux Obsidian on the machine that made the change.
+- Checked: a screenshot of Tela beside Obsidian on Windows showed the covered row, and Obsidian now draws 3px of accent there, with and without window focus. `npm run check` passes and stylelint is clean on `src/` and `theme.css`.
 
 ### 19/11/2026: the README speaks to the agent installing the theme
 

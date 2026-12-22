@@ -32,10 +32,20 @@ async function dateInputs(p, { android = false, rtl = false } = {}) {
 	await assertDateInputSeparation(p)
 }
 
+// Obsidian 1.16's own pickers, opened with a click on part of a date property.
+async function datePicker(p, name, segment) {
+	await dateInputs(p)
+	const at = await p.evaluate(`(() => { const r = document.querySelector('.metadata-property[data-property-key="${name}"] [data-segment-type="${segment}"]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } })()`)
+	for (const type of ['mousePressed', 'mouseReleased']) await p.send('Input.dispatchMouseEvent', { type, ...at, button: 'left', clickCount: 1 })
+	await p.run(() => __qa.settle(500))
+	if (!(await p.evaluate("!!document.querySelector('.date-input-popup')"))) throw new Error(`no picker opened on ${name}`)
+}
+
 // name: used in --scene and output paths. scroll: the scroller to page
 // through, one screenshot and audit per screenful. only: the devices a scene
-// applies to; modes: the colour schemes. own: needs this repo's theme (a Style
-// Settings class, or a check held to this theme alone). plugin: needs that community plugin (skipped with
+// applies to; since: the first Obsidian version that has it; modes: the colour
+// schemes. own: needs this repo's theme (a Style Settings class, or a check
+// held to this theme alone). plugin: needs that community plugin (skipped with
 // --no-plugins).
 // auditCss: applied during the audit only, after the screenshot, to hide
 // transparent layers that stop axe from finding the text's background.
@@ -48,6 +58,9 @@ export const scenes = [
 	{ name: 'editing', scroll: EDITING, setup: (p) => p.run(() => __qa.edit('Tour.md')) },
 	{ name: 'properties', setup: (p) => p.run(() => __qa.edit('Properties.md')) },
 	{ name: 'date-inputs', setup: (p) => dateInputs(p) },
+	{ name: 'date-picker', since: '1.16', only: ['desktop'], audit: '.date-input-popup', setup: (p) => datePicker(p, 'filled-date', 'day') },
+	{ name: 'date-picker-today', since: '1.16', only: ['desktop'], audit: '.date-input-popup', setup: (p) => datePicker(p, 'empty-date', 'day') },
+	{ name: 'time-picker', since: '1.16', only: ['desktop'], audit: '.date-input-popup', setup: (p) => datePicker(p, 'filled-datetime', 'hour') },
 	// EmulateMobile alone omits Android's platform class and keeps desktop
 	// date padding. Exercise the Android CSS path as well as the usual layout.
 	{ name: 'date-inputs-android', only: ['phone', 'tablet'], setup: (p) => dateInputs(p, { android: true }) },
