@@ -2,10 +2,13 @@
 
 ## Unreleased
 
-### 20/12/2026: the line above the tabs runs the width of the strip, as in Tela
+### 22/12/2026: a line runs along the top of the tab strip, as in Tela
 
-- Tela draws one line along the top of each tile's header: 2px in the accent on the focused tile, 1px in the border colour on every other. The theme drew a 2px accent line over the active tab only, and nothing on an unfocused pane or beside the tab. The strip's top edge now carries the same line across its width, and the active tab takes the matching 1px or 2px one.
-- Checked against the app's source (`ACCENT_LINE` and the strip's top line in `app/src/layout_view.rs`) and Obsidian 1.14.4's `app.css` (the strip has no top border of its own). Not rendered: no Obsidian binary on the machine that made the change, so `npm run qa` has not run on it. `npm run lint` is clean on `src/` and `theme.css`, and `npm run check` passes.
+- Tela draws a line along the top of every tile's header: 1px in the border colour, 2px in the accent on the focused tile. The theme had only the accent line over the focused pane's active tab. The strip now has the 1px line across its width, on every pane, and the accent stays on the focused pane's active tab.
+- The accent line stays when Obsidian's window loses the focus. It used to vanish, so beside Tela, whose line stays, the selected tab looked unmarked.
+- On Windows, both lines are drawn 1px taller at the top of a window that isn't maximised. Windows paints its own 1px border over that row, so the accent showed as 1px beside Tela's 2px, and the 1px line didn't show at all.
+- #40 first ran the accent across the whole focused strip. A Tela tile holds one tab but a strip holds several, so the line no longer showed which tab was selected.
+- Checked: a screenshot of Tela beside Obsidian on Windows showed the covered row, and Obsidian now draws 3px of accent there, with and without window focus. `npm run check` passes and stylelint is clean on `src/` and `theme.css`. `npm run qa` has not run: no Linux Obsidian on the machine that made the change.
 
 ### 19/11/2026: the README speaks to the agent installing the theme
 
