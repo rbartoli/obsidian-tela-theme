@@ -583,9 +583,12 @@ body {
    of the bar in right-to-left notes too.
    Every bar is a border, not a background: axe skips short text (titles,
    inline code) inside anything with a sizeable background pseudo-element,
-   so a filled bar would hide callout titles from npm run qa. */
+   so a filled bar would hide callout titles from npm run qa.
+   Obsidian 1.16 adds a 1px border in the callout's colour. Only the bar
+   carries the colour here, so the border stays off. */
 body {
 	--callout-radius: 8px;
+	--callout-border-width: 0;
 }
 
 .callout {

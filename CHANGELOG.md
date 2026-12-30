@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 30/12/2026: certified against Obsidian 1.16.2
+
+- Obsidian 1.16 draws a 1px border in the callout's colour around every callout. Tela's card is neutral and only its bar carries the colour, so the theme turns the border off. This also puts the bar back 4px from the card's edge; the border had moved it 1px in.
+- The other changed defaults in the drift report (#44) need no fix. The callout radius the theme sets still applies. The title's zero paragraph spacing touches nothing the theme spaces. The search box's inactive icon takes the theme's faint ink, and links in a setting's warning take its warning ink.
+- Android's new toggle thumb colours come from the theme's own ink and are accepted as they are. The thumb holds at least 3.4:1 on its track, on and off, in dark and light.
+- Callouts also take Obsidian 1.16's new layout: the text lines up under the title instead of the icon, and the card is shorter.
+- Checked: `npm run qa` on Obsidian 1.16.2, run one device at a time: 0 violations in 487 screens. The reading, editing, highlights and right-to-left scenes on 1.15.1: 0 violations in 216 screens. The drift check is clean against the new baseline.
+
 ## 1.2.3 (22/12/2026)
 
 - Checked: `npm run qa` on the release, Obsidian 1.15.1: 488 screens, 1 violation, which the theme doesn't cause. Excalidraw writes `var(--color-accent)` inline on the tab title while a drawing is unsaved, 4.31:1 in light mode, and whether a run catches it depends on timing.

@@ -1,5 +1,5 @@
 {
-	"obsidian": "1.15.1",
+	"obsidian": "1.16.2",
 	"uses": {
 		"sets": [
 			"--accent-h",
@@ -11,6 +11,7 @@
 			"--blockquote-border-color",
 			"--blockquote-border-thickness",
 			"--bold-color",
+			"--callout-border-width",
 			"--callout-quote",
 			"--callout-radius",
 			"--callout-title-color",
@@ -173,10 +174,10 @@
 			".is-android",
 			".is-collapsed",
 			".is-disabled",
-			".is-focused",
 			".is-fullscreen",
 			".is-hidden-frameless",
 			".is-live-preview",
+			".is-maximized",
 			".is-mobile",
 			".is-phone",
 			".is-selected",
@@ -199,7 +200,9 @@
 			".mod-rtl",
 			".mod-secondary-split",
 			".mod-stacked",
+			".mod-top",
 			".mod-top-left-space",
+			".mod-windows",
 			".nav-action-button",
 			".nav-buttons-container",
 			".nav-file-tag",
@@ -278,6 +281,9 @@
 		"--bold-color": {
 			"body": "inherit"
 		},
+		"--callout-border-width": {
+			"body": "var(--border-width)"
+		},
 		"--callout-bug": {
 			"body": "var(--color-red)"
 		},
@@ -322,7 +328,7 @@
 			"body": "#9e9e9e"
 		},
 		"--callout-radius": {
-			"body": "var(--radius-s)"
+			"body": "var(--radius-m)"
 		},
 		"--callout-success": {
 			"body": "var(--color-green)"
@@ -595,6 +601,7 @@
 			".bases-toolbar-menu-item.mod-active": "var(--text-normal)",
 			".bases-toolbar-menu-item.mod-hidden": "var(--text-faint)",
 			".community-item-downloads": "var(--text-faint)",
+			".global-search-input-container .input-right-decorator:not(.is-active)": "var(--text-faint)",
 			".horizontal-tab-nav-item.mobile-tap,.vertical-tab-nav-item.mobile-tap": "var(--text-normal)",
 			".is-mobile .modal-header-button,.is-mobile .modal-close-button,.is-mobile .modal-setting-back-button,.is-mobile .view-header-nav-buttons,.is-mobile .view-header .view-action,.is-mobile .mobile-onboarding-action,.is-mobile .mobile-onboarding-back-button": "var(--text-normal)",
 			".is-mobile .prompt-input-cta": "var(--text-muted)",
@@ -670,6 +677,7 @@
 			".bases-toolbar-menu-item .bases-toolbar-menu-item-name": "var(--text-normal)",
 			".bases-toolbar-menu-item.mod-hidden .bases-toolbar-menu-item-name": "var(--text-faint)",
 			".setting-item-description": "var(--text-muted)",
+			".setting-item-description .mod-warning": "var(--text-warning)",
 			"@keyframes multi-select-highlight » 0%": "var(--text-warning)",
 			"body": "var(--text-accent)"
 		},
@@ -746,6 +754,7 @@
 			"body": "inherit"
 		},
 		"--p-spacing": {
+			".callout-title-inner": "0rem",
 			".markdown-source-view:not(.is-live-preview)": "0rem",
 			"body": "1rem"
 		},
@@ -866,6 +875,7 @@
 		"--nav-item-radius .is-mobile",
 		"--background-modifier-form-field",
 		"--modal-background",
-		"--system-status-background"
+		"--system-status-background",
+		"--toggle-thumb-color"
 	]
 }
