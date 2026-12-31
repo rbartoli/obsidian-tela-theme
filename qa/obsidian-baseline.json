@@ -76,6 +76,7 @@
 			"--h6-letter-spacing",
 			"--h6-size",
 			"--h6-weight",
+			"--heading-spacing",
 			"--hr-thickness",
 			"--icon-color",
 			"--icon-color-focused",
@@ -87,6 +88,7 @@
 			"--interactive-hover",
 			"--interactive-normal",
 			"--italic-color",
+			"--line-height-normal",
 			"--link-color",
 			"--link-color-hover",
 			"--link-external-color",
@@ -105,6 +107,7 @@
 			"--nav-item-color",
 			"--nav-item-radius",
 			"--nav-item-weight-active",
+			"--p-spacing",
 			"--prompt-background",
 			"--prompt-border-color",
 			"--radius-s",
@@ -120,6 +123,7 @@
 			"--tab-text-color-active",
 			"--tab-text-color-focused-active",
 			"--tab-text-color-focused-active-current",
+			"--table-header-background",
 			"--text-accent",
 			"--text-accent-hover",
 			"--text-faint",
@@ -131,17 +135,18 @@
 		"reads": [
 			"--background-modifier-border",
 			"--background-primary",
+			"--background-primary-alt",
 			"--callout-color",
 			"--color-accent",
 			"--color-accent-1",
 			"--frame-left-space",
-			"--heading-spacing",
 			"--mono-100",
 			"--nav-item-color-selected",
-			"--p-spacing",
 			"--size-4-6",
 			"--tab-outline-color",
 			"--tab-outline-width",
+			"--tag-background",
+			"--tag-color",
 			"--text-error",
 			"--text-muted",
 			"--text-normal"
@@ -233,7 +238,11 @@
 		]
 	},
 	"unknown": [
+		"--nn-theme-file-property-border-color",
 		"--nn-theme-file-selected-inactive-bg",
+		"--nn-theme-file-tag-bg",
+		"--nn-theme-file-tag-border-color",
+		"--nn-theme-file-tag-color",
 		"--nn-theme-foreground-faded",
 		"--nn-theme-navitem-selected-inactive-bg",
 		".cm-header",
@@ -268,6 +277,9 @@
 		},
 		"--background-primary": {
 			"body": "var(--color-base-00)"
+		},
+		"--background-primary-alt": {
+			"body": "var(--color-base-10)"
 		},
 		"--background-secondary": {
 			"body": "var(--color-base-20)"
@@ -670,6 +682,9 @@
 		"--italic-color": {
 			"body": "inherit"
 		},
+		"--line-height-normal": {
+			"body": "1.5"
+		},
 		"--link-color": {
 			".bases-cards-property.mod-title": "var(--text-normal)",
 			".bases-group-heading": "var(--bases-group-heading-value-color)",
@@ -823,6 +838,16 @@
 		},
 		"--tab-text-color-focused-active-current": {
 			"body": "var(--text-normal)"
+		},
+		"--table-header-background": {
+			"body": "var(--table-background)"
+		},
+		"--tag-background": {
+			".is-mobile.theme-dark": "color-mix(in srgb, var(--interactive-accent) 20%, transparent)",
+			"body": "color-mix(in oklch, var(--interactive-accent) 10%, transparent)"
+		},
+		"--tag-color": {
+			"body": "var(--text-accent)"
 		},
 		"--text-accent": {
 			".theme-dark": "var(--color-accent-1)",

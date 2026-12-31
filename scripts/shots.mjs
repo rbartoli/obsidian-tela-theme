@@ -72,12 +72,12 @@ const SLIDES = {
 	'slide-2-note': {
 		title: 'Every text colour clears WCAG AA',
 		line: 'An automated audit checks more than 400 screens, in dark and light, before each release.',
-		crop: ['zoom-note-light', 406, 84, 721],
+		crop: ['zoom-note-light', 391, 84, 750],
 	},
 	'slide-3-tasks': {
 		title: 'Each kind of task has its own mark',
 		line: 'Important, question, cancelled and in progress read at a glance.',
-		crop: ['zoom-tasks-dark', 388, 82, 595],
+		crop: ['zoom-tasks-dark', 386, 82, 632],
 	},
 	'slide-4-bases': {
 		title: 'One quiet surface, hairline borders',
@@ -87,7 +87,7 @@ const SLIDES = {
 	'slide-5-code': {
 		title: 'Code in terminal colours',
 		line: "Taken from the Tela app's terminal, every colour readable on the code background.",
-		crop: ['zoom-code-dark', 385, 84, 763],
+		crop: ['zoom-code-dark', 358, 84, 816],
 	},
 }
 const DEVICES = {
