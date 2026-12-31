@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### 31/12/2026: looser reading rhythm, and clearer table headers
+
+- Notes read with more air: lines are spaced at 1.625 instead of 1.5, and paragraphs sit 20px apart instead of 16px. In reading view, headings keep the 40px above them. A long note scrolls a little further for it.
+- A table's header row sits on the code ground, so it stands apart from the rows even when the first column is bold.
+- In reading view, a heading that wraps no longer leaves one word on its last line. One long heading measured at 111 widths did it at 12 of them before, and at none now.
+- In Notebook Navigator, tags on a file look like tags in a note: tinted in the accent, with no outline.
+- Tried and dropped: overlay shadows and a palette corner taken from the Tela app. Side by side, they looked the same as Obsidian's.
+- Checked: `npm run qa` on Obsidian 1.16.2: 496 screens, and only the violation Excalidraw causes itself (see 1.2.3).
+- Checked: the tab strip's line in the Windows app, by its pixels on screen, windowed and maximised, in dark and light, with and without a split pane. The accent is 2px and the border line 1px in all eight.
+
 ### 30/12/2026: certified against Obsidian 1.16.2
 
 - Obsidian 1.16 draws a 1px border in the callout's colour around every callout. Tela's card is neutral and only its bar carries the colour, so the theme turns the border off. This also puts the bar back 4px from the card's edge; the border had moved it 1px in.

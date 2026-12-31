@@ -366,12 +366,17 @@ body.show-ribbon:not(.mod-rtl).is-hidden-frameless:not(.is-fullscreen) .workspac
    at 50%, under 4.5:1 on the light ground. Muted ink holds AA in both modes.
    Its selection keeps its focus cue: the focused pane's row stays the
    text-selection blue, and an unfocused one takes the selected wash, not
-   grey, so the open note always reads as selected. */
+   grey, so the open note always reads as selected. Tags on a file take the
+   look of tags in a note: a tint and no outline. Properties keep theirs. */
 .theme-light,
 .theme-dark {
 	--nn-theme-foreground-faded: var(--text-muted);
 	--nn-theme-navitem-selected-inactive-bg: var(--tela-selected);
 	--nn-theme-file-selected-inactive-bg: var(--tela-selected);
+	--nn-theme-file-tag-bg: var(--tag-background);
+	--nn-theme-file-tag-color: var(--tag-color);
+	--nn-theme-file-tag-border-color: transparent;
+	--nn-theme-file-property-border-color: color-mix(in srgb, var(--text-normal) 30%, transparent);
 }
 
 /* Rows picked for a batch action (alt-click, shift-click) keep Obsidian's
@@ -471,6 +476,15 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active {
    a colour); a mix of that accent into body ink on h3; muted ink from h5,
    which sits at body size; and h6 is a small capitalised label. */
 body {
+	/* Reading rhythm: looser lines, and paragraphs that stand apart. Headings
+	   keep the 40px above them they had, twice a paragraph's gap. */
+	--line-height-normal: 1.625;
+	--p-spacing: 1.25rem;
+	--heading-spacing: 2.5rem;
+
+	/* A table's header row sits on the code ground, so it reads as a header
+	   when the first column is bold too. */
+	--table-header-background: var(--background-primary-alt);
 	--h1-size: 1.6em;
 	--h2-size: 1.4em;
 	--h3-size: 1.25em;
@@ -528,6 +542,11 @@ body {
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6) :is(strong, b, em, i),
 .cm-s-obsidian span.cm-header:is(.cm-strong, .cm-em, .cm-formatting-strong, .cm-formatting-em):not(.cm-hmd-internal-link, .cm-link, .cm-url) {
 	color: inherit;
+}
+
+/* A heading that wraps doesn't leave one word on its last line. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+	text-wrap: pretty;
 }
 
 /* No variable sets text-transform, so h6's capitals need Obsidian's own heading
