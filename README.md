@@ -14,7 +14,7 @@ An Obsidian theme inspired by the style guide of the Tela app. It supports dark 
     <td><img src="assets/headings-light.webp" alt="Headings from H1 to H6, each over a paragraph, in light mode"><br>The same steps in light mode</td>
   </tr>
   <tr>
-    <td><img src="assets/tasks-dark.webp" alt="Task markers, each with its own mark, in dark mode"><br>Twenty task marks</td>
+    <td><img src="assets/tasks-dark.webp" alt="Task markers, each with its own mark, in dark mode"><br>Task marks</td>
     <td><img src="assets/code-dark.webp" alt="Code blocks in JavaScript, CSS, HTML and Python, in dark mode"><br>Code in Tela's terminal colours</td>
   </tr>
 </table>
@@ -29,9 +29,9 @@ An Obsidian theme inspired by the style guide of the Tela app. It supports dark 
 
 ## Why Tela
 
-- **Easy to read, easy to scan.** Before each release, an [automated contrast audit](CONTRIBUTING.md#qa) checks more than 400 screens of notes, Canvas, Bases, search, menus and settings, in dark and light mode, on desktop, phone and tablet. With the theme's blue accent, every text colour clears WCAG AA (4.5:1). The audit doesn't judge text on images, or plugins beyond those under Compatibility. Headings step down by colour as well as size.
+- **Easy to read, easy to scan.** Before each release, an [automated contrast audit](CONTRIBUTING.md#qa) checks more than 400 screens of notes, Canvas, Bases, search, menus and settings, in dark and light mode, on desktop, phone and tablet. With the theme's blue accent, every text colour the theme sets clears WCAG AA (4.5:1). The audit can't judge everything, such as text on images or on some layered backgrounds, and it covers only the plugins under Compatibility. One known miss is Excalidraw's own: its tab title while a drawing is unsaved, 4.31:1 in light mode. Headings step down by colour as well as size.
 - **Ready as installed.** One quiet surface for sidebars, tabs and notes, hairline borders, and nothing to set up.
-- **Built to survive Obsidian updates.** The theme works through Obsidian's own variables rather than fragile selectors, and a [weekly check](CONTRIBUTING.md#obsidian-updates) tests each new Obsidian release for changes that would break it.
+- **Built to survive Obsidian updates.** The theme works through Obsidian's own variables rather than fragile selectors, and a [weekly check](CONTRIBUTING.md#obsidian-updates) tests the newest Obsidian release for changes that would break it.
 
 ## Features
 
@@ -43,7 +43,7 @@ An Obsidian theme inspired by the style guide of the Tela app. It supports dark 
 - Headings at one weight in a gentle size scale. H1 and H2 take the accent, with a hairline under them; H3 mixes the accent into body ink; the two smallest levels stay muted.
 - Unresolved links keep full colour, with a dashed underline instead of fading.
 - Phone and tablet keep the desktop palette rather than switching to pure black.
-- Printing and PDF export keep callouts, code blocks, tables and images on one page, and each heading on the page of the text it introduces.
+- Printing and PDF export keep callouts, code blocks, tables and images on one page when they fit, and each heading on the page of the text it introduces.
 
 ## Settings
 

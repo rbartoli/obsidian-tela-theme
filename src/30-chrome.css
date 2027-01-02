@@ -119,7 +119,9 @@ body.show-ribbon:not(.mod-rtl).is-hidden-frameless:not(.is-fullscreen) .workspac
    Its selection keeps its focus cue: the focused pane's row stays the
    text-selection blue, and an unfocused one takes the selected wash, not
    grey, so the open note always reads as selected. Tags on a file take the
-   look of tags in a note: a tint and no outline. Properties keep theirs. */
+   look of tags in a note: a tint and no outline. Properties keep theirs. On
+   the selected row the tint stacks on the selection blue, where the plugin's
+   70% ink drops under 4.5:1, so that row's tags take body ink. */
 .theme-light,
 .theme-dark {
 	--nn-theme-foreground-faded: var(--text-muted);
@@ -128,6 +130,7 @@ body.show-ribbon:not(.mod-rtl).is-hidden-frameless:not(.is-fullscreen) .workspac
 	--nn-theme-file-tag-bg: var(--tag-background);
 	--nn-theme-file-tag-color: var(--tag-color);
 	--nn-theme-file-tag-border-color: transparent;
+	--nn-theme-file-selected-tag-color: var(--text-normal);
 	--nn-theme-file-property-border-color: color-mix(in srgb, var(--text-normal) 30%, transparent);
 }
 
