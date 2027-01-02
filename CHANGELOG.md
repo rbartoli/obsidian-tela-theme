@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.3.0 (02/01/2027)
+
+- Checked: `npm run qa` on the release's CSS, Obsidian 1.16.2: 496 screens, and only the violation Excalidraw causes itself. The reading, editing, canvas and print scenes on 1.13.4, the oldest version supported, on desktop and phone without plugins: 0 violations in 128 screens.
+
 ### 31/12/2026: looser reading rhythm, and clearer table headers
 
 - Notes read with more air: lines are spaced at 1.625 instead of 1.5, and paragraphs sit 1.25rem apart instead of 1rem (20px instead of 16px in a default window). In reading view, headings keep the space above them. A long note scrolls a little further for it, and a PDF can run longer: the demo vault's Tour exports to 8 pages instead of 7.
